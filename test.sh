@@ -13,9 +13,12 @@ run() {
 }
 run "$work/input.zx" -o "$work/test program.exe"
 run main.ts -o source.exe
-run . -o folder.exe
+printf '%s\n' '[entries]' 'folder = "main.ts"' > ziran.toml
+run "$work"
+test "$(head -c 2 build/folder.exe)" = MZ
+rm build/folder.exe
 run
-for file in 'test program.exe' source.exe folder.exe; do
+for file in 'test program.exe' source.exe build/folder.exe; do
     test "$(head -c 2 "$file")" = MZ
 done
 if run "$work/missing.zx"; then exit 1; fi
